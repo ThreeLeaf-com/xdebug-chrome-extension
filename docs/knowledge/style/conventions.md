@@ -33,7 +33,7 @@ This is a **public repository**. Permanent docs (`docs/knowledge/`, `docs/user-g
 - **Reserved file:** `index.md` is the only reserved file at the bundle root. Do **not** create `docs/knowledge/log.md` — concept `# Citations` and git history serve as the changelog.
 - **Intra-bundle links:** Use bundle-root-relative paths such as `/architecture/system-overview.md`.
 - **Out-of-bundle links:** Use repo-relative paths from the file's location (for example `../../README.md`).
-- **Validation:** Run `python3 scripts/okf_validate.py docs/knowledge --repo-root .` and resolve every error and warning before committing.
+- **Validation:** Run `python3 scripts/okf_validate.py docs/knowledge --repo-root .` and resolve every error and warning before committing. `scripts/okf_validate.py` is kept as a verbatim vendored copy of the shared OKF validator (whose own tests live upstream), so update it by re-syncing rather than editing it locally.
 - **Keep guides separated:** End-user prose belongs in `docs/user-guide/`; maintainer packaging and setup procedures belong in `docs/devops/`; technical architecture and behavior references belong in `docs/knowledge/`.
 
 ## Agent Configuration

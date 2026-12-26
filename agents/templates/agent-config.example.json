@@ -1,5 +1,5 @@
 {
-  "purpose": "Sanitized schema v2 agent configuration template for this public Chrome Extension repository. Copy to agents/.agent-config.json (gitignored) for local machine overrides. Never commit personal paths, emails, credentials, or private service identifiers.",
+  "purpose": "Sanitized schema v2 agent configuration template for this public Chrome Extension repository. Copy to agents/.agent-config.json (gitignored) for local machine overrides. Never commit personal paths, emails, credentials, or private service identifiers. Paths under agents/skills/ reference the shared external toolkit when installed locally and are not vendored in this repository.",
   "schemaVersion": 2,
   "softwareDevelopmentLifecycle": "agents/skills/sdlc/SKILL.md",
   "projectName": "Xdebug Chrome Extension",

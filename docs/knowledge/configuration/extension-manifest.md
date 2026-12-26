@@ -20,7 +20,7 @@ timestamp: 2026-12-26T00:00:00Z
 | `version` | `"1.0.0"` | Extension package version. |
 | `homepage_url` | `https://github.com/ThreeLeaf-com/xdebug-chrome-extension` | Public repository URL. |
 | `permissions` | `["activeTab", "storage", "cookies"]` | See [Permissions and Privacy](/security/permissions-and-privacy.md) for usage notes. |
-| `host_permissions` | `["<all_urls>"]` | Grants access across HTTP/HTTPS origins where Chrome allows extensions. |
+| `host_permissions` | `["<all_urls>"]` | Matches `http://`, `https://`, `ws://`, `wss://`, and `file://` (with user opt-in); excludes restricted pages such as `chrome://`. |
 | `background.service_worker` | `"background.js"` | Handles popup message relay and toolbar icon updates. |
 | `action.default_popup` | `"popup.html"` | Opens the toolbar mode switcher popup. |
 | `action.default_icon` | `images/xce-icon-{016,032,048,128}.png` | Toolbar icons at 16, 32, 48, and 128 px. |

@@ -33,7 +33,7 @@ The extension manages four mutually exclusive numeric states for the active page
 
 When `popup.html` opens, `popup.js` sends `{cmd: "getStatus"}` on `DOMContentLoaded`.
 
-- When the response includes a numeric `status`, `popup.js` updates `#xdebug-status` (`aria-live="polite"`) and adds the `.active` class to the matching mode button.
+- When the response includes a numeric `status`, `popup.js` updates `#xdebug-status` (inside an `aria-live="polite"` status container) and adds the `.active` class to the matching mode button.
 - When `chrome.runtime.lastError` occurs or the response lacks a numeric `status` (for example on restricted `chrome://` pages where content scripts cannot run), `#xdebug-status` displays `"Unavailable on this page"`, receives the `.unavailable` class, and all `.active` highlights are cleared.
 
 Clicking `Toggle Mode` sends `{cmd: "toggleStatus"}`; clicking `Debug (Session)`, `Profile`, `Trace`, or `Off` sends `{cmd: "setStatus", status}`.

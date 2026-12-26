@@ -15,10 +15,10 @@ The extension performs all work inside the browser with no analytics, telemetry,
 
 | Permission | Declared Value | Observed Runtime Usage |
 | --- | --- | --- |
-| `activeTab` | `permissions` | Used alongside `chrome.tabs.query` and `chrome.tabs.sendMessage` for the active tab. |
+| `activeTab` | `permissions` | Declared in `manifest.json`, though redundant while `<all_urls>` is present in `host_permissions` (`chrome.tabs.query` and `chrome.tabs.sendMessage` do not require `activeTab` under `<all_urls>`). |
 | `storage` | `permissions` | Used by `options.js` via `chrome.storage.sync.get` / `chrome.storage.sync.set`. |
 | `cookies` | `permissions` | Declared in `manifest.json`, though `content.js` currently uses `document.cookie` rather than the `chrome.cookies` API. |
-| `<all_urls>` | `host_permissions` and `content_scripts.matches` | Injects `content.js` and allows status queries on HTTP/HTTPS development and staging domains. |
+| `<all_urls>` | `host_permissions` and `content_scripts.matches` | Matches `http://`, `https://`, `ws://`, `wss://`, and `file://` (when the user enables file URL access in Chrome); restricted browser pages such as `chrome://` remain excluded. |
 
 ## Network and Data Handling
 

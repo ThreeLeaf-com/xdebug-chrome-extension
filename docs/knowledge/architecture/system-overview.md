@@ -61,7 +61,7 @@ The service worker also queries `content.js` with `{cmd: "getStatus"}` on two br
 ## Observed Implementation Notes
 
 - **Options storage not read in relay path:** `options.js` writes preferences to `chrome.storage.sync`, but neither `popup.js` nor `background.js` reads them before forwarding commands. Consequently, `content.js` falls back to `"XDEBUG_ECLIPSE"` unless a caller includes `ideKey`, `profileTrigger`, or `traceTrigger` on the message. See [Options and Storage](/features/options-and-storage.md).
-- **`onMessage` fallback timing:** In `background.js`, when `sender.tab` is undefined (as happens for popup messages), `sendResponse(response)` executes outside the asynchronous `chrome.tabs.query` fallback callback while the callback updates the active tab's icon.
+- **`onMessage` fallback timing and `lastError`:** In `background.js`, when `sender.tab` is undefined (as happens for popup messages), `sendResponse(response)` executes outside the asynchronous `chrome.tabs.query` fallback callback while the callback updates the active tab's icon. In addition, the fallback branch checks `chrome.runtime.lastError` inside the nested `chrome.tabs.query` callback instead of directly in the `chrome.tabs.sendMessage` callback, so the `sendMessage` error is not cleared on that path (the icon still resets to `0` because `response` is `undefined`).
 - **Tab activation URL check:** `chrome.tabs.onActivated` calls `chrome.tabs.sendMessage` without checking `chrome.runtime.lastError` from `chrome.tabs.get` or guarding against non-HTTP URLs; errors from the message call itself are caught via `chrome.runtime.lastError` and reset the icon to `0`.
 
 ## Related Concepts

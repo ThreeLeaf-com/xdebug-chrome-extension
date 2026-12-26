@@ -42,4 +42,4 @@ Before committing or opening a pull request, confirm that staged files contain n
 - Personal email addresses, `@`-handles, or individual names in permanent docs
 - Machine-specific absolute paths (`/Users/...`, `/home/...`)
 - Credentials, tokens, API keys, or private repository/infrastructure references
-- Local-only tracking artifacts (`work-items/`, `.env`, `.DS_Store`, `.notes/`)
+- Local-only tracking artifacts (`work-items/`, `.env`, `.DS_Store`, `.notes/`) in new commits (note: `.gitignore` prevents adding new `.DS_Store` files; a legacy `.DS_Store` from the initial commit remains tracked until removed separately)
