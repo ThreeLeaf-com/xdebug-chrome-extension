@@ -1,2 +1,10 @@
 .idea/
 .notes/
+.DS_Store
+.env
+work-items/
+agents/.agent-config.json
+agents/.agent-config.local.json
+__pycache__/
+*.py[cod]
+
