@@ -1,0 +1,180 @@
+{
+  "purpose": "Sanitized schema v2 agent configuration template for this public Chrome Extension repository. Copy to agents/.agent-config.json (gitignored) for local machine overrides. Never commit personal paths, emails, credentials, or private service identifiers.",
+  "schemaVersion": 2,
+  "softwareDevelopmentLifecycle": "agents/skills/sdlc/SKILL.md",
+  "projectName": "Xdebug Chrome Extension",
+  "projectType": "chrome-extension-mv3",
+  "reviewBoardPath": "agents/skills/review-board/SKILL.md",
+  "versionControl": {
+    "provider": "github",
+    "remote": "origin",
+    "defaultBranch": "main",
+    "productionBranch": "main",
+    "branchOrigin": "production",
+    "mergeStrategy": "squash",
+    "prCommitPolicy": "squash-at-merge",
+    "prDescriptionStyle": "concise-paragraph",
+    "releaseMode": "classic",
+    "integrateBeforePush": true,
+    "rebaseByDefault": true,
+    "forceWithLease": true,
+    "prAssignees": [],
+    "autoMerge": {
+      "staging": false,
+      "main": false
+    },
+    "ciEnabled": false,
+    "branchCleanup": {
+      "enabled": true,
+      "dryRunDefault": true,
+      "protectedBranches": ["main"],
+      "workBranchPrefixes": ["feature/", "bugfix/", "release/"],
+      "deleteRemote": true
+    },
+    "commitConventions": {
+      "provider": "github",
+      "ticketPattern": "^\\d+$",
+      "messageTemplate": "#${TICKET} ${TYPE}: ${MESSAGE}",
+      "requiredFormat": "All commit messages must start with issue number in format #N, followed by conventional commit type and description",
+      "types": ["feat", "fix", "docs", "style", "refactor", "test", "chore"]
+    }
+  },
+  "issueTracker": {
+    "provider": "github",
+    "repo": {
+      "owner": "ThreeLeaf-com",
+      "name": "xdebug-chrome-extension"
+    },
+    "defaultAssignees": [],
+    "closeInvalid": "auto",
+    "labels": {
+      "blocked": "A dependency issue needs to be completed before this one can begin or continue",
+      "bug": "Something isn't working",
+      "configuration": "Configuration changes (app, platform, or environment)",
+      "documentation": "Improvements or additions to documentation",
+      "duplicate": "This issue or pull request already exists",
+      "enhancement": "New feature or request",
+      "needs-clarification": "Work-item has unresolved open questions; needs human input before autonomous work starts",
+      "security": "Security-related work",
+      "tech-debt": "Non-urgent fix",
+      "wontfix": "This will not be worked on"
+    },
+    "note": "GitHub uses labels to represent issue types. Apply labels that exist on the repository."
+  },
+  "documentation": {
+    "wikiDefaults": {
+      "userGuideSubpage": "User Guide",
+      "devOpsGuideSubpage": "DevOps Guide",
+      "technicalManualSubpage": "Technical Manual",
+      "workItemsSubpage": "Work Items"
+    },
+    "workItems": {
+      "root": "work-items/<work-item-name>",
+      "artifacts": {
+        "readme": "README.md",
+        "plan": "PLAN.md",
+        "spec": "SPEC.md",
+        "brief": "BRIEF.md",
+        "research": "RESEARCH.md",
+        "planReview": "PLAN_REVIEW.md",
+        "testEvidence": "TEST_EVIDENCE.md"
+      }
+    },
+    "sharedLanguage": {
+      "glossary": "docs/knowledge/style/glossary.md",
+      "decisions": "docs/knowledge/architecture/decisions"
+    },
+    "userGuide": {
+      "root": "docs/user-guide",
+      "index": "docs/user-guide/README.md",
+      "audience": "client"
+    },
+    "technicalBundle": {
+      "format": "okf",
+      "okfVersion": "0.1",
+      "root": "docs/knowledge",
+      "index": "docs/knowledge/index.md",
+      "typeRegistry": [
+        "Architecture",
+        "Security Control",
+        "Compliance Determination",
+        "Database Table",
+        "API Endpoint Group",
+        "Feature",
+        "Testing Strategy",
+        "Style Guide",
+        "Integration",
+        "Configuration",
+        "Playbook"
+      ],
+      "wikiMirrorMode": "index-only"
+    },
+    "devOpsGuide": {
+      "root": "docs/devops",
+      "index": "docs/devops/README.md",
+      "audience": "internal"
+    },
+    "standards": {
+      "legacy": {
+        "readme": "README.md",
+        "architectureDocs": "docs/knowledge/architecture/system-overview.md",
+        "deploymentDocs": "docs/devops/README.md",
+        "securityDocs": "docs/knowledge/security/index.md",
+        "styleGuide": "docs/knowledge/style/conventions.md",
+        "technicalDocs": "docs/knowledge/index.md",
+        "testingDocs": "docs/knowledge/testing/strategy.md",
+        "userDocs": "docs/user-guide/README.md",
+        "workItemDocs": "work-items/<work-item-name>/README.md"
+      }
+    }
+  },
+  "commands": {
+    "build": "",
+    "format": "",
+    "lint": "python3 scripts/okf_validate.py docs/knowledge --repo-root .",
+    "test": "",
+    "validateDocs": "python3 scripts/okf_validate.py docs/knowledge --repo-root ."
+  },
+  "standards": {
+    "readme": "README.md",
+    "architectureDocs": "docs/knowledge/architecture/system-overview.md",
+    "deploymentDocs": "docs/devops/README.md",
+    "workItemDocs": "work-items/<work-item-name>/README.md",
+    "securityDocs": "docs/knowledge/security/index.md",
+    "styleGuide": "docs/knowledge/style/conventions.md",
+    "technicalDocs": "docs/knowledge/index.md",
+    "testingDocs": "docs/knowledge/testing/strategy.md",
+    "userDocs": "docs/user-guide/README.md",
+    "piiPolicy": {
+      "exemptPaths": [],
+      "replaceDefaults": false,
+      "restrictClientNames": false,
+      "standingSubstitute": "employeeId"
+    }
+  },
+  "reviewsPath": "work-items/<work-item-name>/reviews",
+  "reviewBoard": {
+    "crossVendorReview": {
+      "enabled": true
+    }
+  },
+  "sdlc": {
+    "autoComplete": {
+      "enabled": true,
+      "stopAfter": "pull-request-to-main",
+      "localConfigPath": "agents/.agent-config.local.json"
+    },
+    "humanQuestionTimeoutMinutes": 7,
+    "autoFiling": {
+      "runCap": 3
+    }
+  },
+  "metadata": {
+    "platform": "Google Chrome Extension",
+    "manifestVersion": 3,
+    "languages": ["JavaScript", "HTML", "CSS"],
+    "license": "GPL-3.0",
+    "buildTool": "none",
+    "testFramework": "none"
+  }
+}
